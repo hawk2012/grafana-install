@@ -1,0 +1,2 @@
+# grafana-install
+Grafana installer
