@@ -1,41 +1,6 @@
-```
-# Compiled and build artifacts
-*.pyc
-__pycache__/
-*.o
-*.obj
-*.out
+Nothing should be ignored based on the provided file changes. The changes consist of:
+- Added: uninstall_monitoring_stack.sh (shell script)
+- Deleted: grafana_installer.py, grafana_menu.py (Python scripts) 
+- Modified: README.md (documentation)
 
-# Dependencies
-.venv/
-venv/
-node_modules/
-
-# Logs and temp files
-*.log
-*.tmp
-*.swp
-
-# Environment
-.env
-.env.local
-*.env.*
-
-# Editors
-.vscode/
-.idea/
-
-# System files
-.DS_Store
-Thumbs.db
-
-# Coverage reports
-coverage/
-htmlcov/
-.coverage
-
-# Distribution artifacts
-dist/
-build/
-target/
-```
+These are all source code and documentation files that should be tracked in version control. No build artifacts, dependencies, or temporary files are present in the changes.

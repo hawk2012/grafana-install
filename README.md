@@ -8,7 +8,7 @@ This project provides a complete installation solution for a Grafana monitoring 
 - Configures all components to run as systemd services
 - Creates an "Uzbekistan Product Metrics" dashboard with panels for all specified services
 - Integrates with Zabbix monitoring system
-- Provides a menu-driven interface for management
+- Provides modular shell scripts for flexible installation and management
 
 ## Services Monitored
 
@@ -45,23 +45,18 @@ The installer creates monitoring panels for these services:
 
 1. Make the scripts executable:
    ```bash
-   chmod +x grafana_installer.py
-   chmod +x grafana_menu.py
+   chmod +x *.sh
    ```
 
-2. Run the menu interface:
+2. Run the main installation script:
    ```bash
-   python3 grafana_menu.py
+   sudo ./main_monitoring.sh
    ```
 
-3. Select option 1 to install Grafana with Prometheus and Loki
-
-## Alternative: Direct Installation
-
-You can also run the installer directly:
-```bash
-sudo python3 grafana_installer.py
-```
+3. After installation, start the services:
+   ```bash
+   sudo ./start_monitoring_stack.sh
+   ```
 
 ## Post-Installation
 
@@ -73,16 +68,16 @@ After installation:
 
 ## Management Options
 
-The menu interface provides these options:
-1. Install Grafana with Prometheus and Loki
-2. Start all services
-3. Stop all services
-4. Restart all services
-5. Check service status
-6. Reconfigure Grafana
-7. Create Uzbekistan Product Metrics Dashboard
-8. Show installation info
-9. Uninstall Grafana stack
+The system provides these shell scripts for management:
+- `main_monitoring.sh` - Install Grafana with Prometheus and Loki
+- `start_monitoring_stack.sh` - Start all services
+- `uninstall_monitoring_stack.sh` - Uninstall all monitoring components
+- `install_prerequisites.sh` - Install system prerequisites
+- `install_grafana.sh` - Install Grafana only
+- `install_prometheus.sh` - Install Prometheus only
+- `install_loki.sh` - Install Loki only
+- `create_service_files.sh` - Create systemd service files
+- `configure_grafana.sh` - Configure Grafana with data sources and dashboards
 
 ## Zabbix Integration
 
