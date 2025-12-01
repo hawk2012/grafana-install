@@ -1,4 +1,4 @@
-# Grafana Monitoring Stack Installer
+# Grafana, Prometheus, and Loki Monitoring Stack
 
 This project provides a complete installation solution for a Grafana monitoring stack with Prometheus and Loki, including automatic configuration and dashboard creation.
 
