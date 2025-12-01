@@ -66,7 +66,7 @@ uninstall_stack() {
     # Remove Grafana package if installed
     if command -v grafana-server &> /dev/null; then
         print_status "Removing Grafana package..."
-        apt-get remove -y grafana
+        apt-get remove -y grafana grafana-enterprise
         apt-get autoremove -y
     fi
     
