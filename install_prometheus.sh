@@ -35,7 +35,7 @@ install_prometheus() {
     chown prometheus:prometheus /opt/prometheus
     
     # Get the latest Prometheus release version
-    PROMETHEUS_VERSION=$(curl -s https://api.github.com/repos/prometheus/prometheus/releases/latest | grep -oP '"tag_name":"v\K[^"]*')
+    PROMETHEUS_VERSION=$(curl -s https://api.github.com/repos/prometheus/prometheus/releases/latest | python3 -c "import sys, json; print(json.load(sys.stdin)['tag_name'].lstrip('v'))")
     
     # Download Prometheus
     cd /tmp
