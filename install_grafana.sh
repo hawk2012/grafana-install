@@ -25,21 +25,19 @@ print_error() {
 
 # Install Grafana
 install_grafana() {
-    print_status "Installing Grafana..."
+    print_status "Installing Grafana version 12.3.0..."
     
-    # Add Grafana GPG key
-    wget -q -O - https://apt.grafana.com/gpg.key | apt-key add -
+    # Install required dependencies
+    apt-get install -y adduser libfontconfig1 musl
     
-    # Add Grafana APT repository
-    echo "deb https://apt.grafana.com/stable/ $(lsb_release -cs) main" | tee -a /etc/apt/sources.list.d/grafana.list
+    # Download Grafana 12.3.0 .deb package
+    cd /tmp
+    wget https://dl.grafana.com/grafana/release/12.3.0/grafana_12.3.0_19497075765_linux_amd64.deb
     
-    # Update package list
-    apt-get update
+    # Install Grafana using the downloaded package
+    dpkg -i grafana_12.3.0_19497075765_linux_amd64.deb
     
-    # Install Grafana
-    apt-get install -y grafana
-    
-    print_status "Grafana installed successfully"
+    print_status "Grafana 12.3.0 installed successfully"
 }
 
 # Run installation
