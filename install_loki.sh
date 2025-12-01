@@ -35,7 +35,7 @@ install_loki() {
     chown loki:loki /opt/loki
     
     # Get the latest Loki release version
-    LOKI_VERSION=$(curl -s https://api.github.com/repos/grafana/loki/releases/latest | grep -oP '"tag_name":"v\K[^"]*')
+    LOKI_VERSION=$(curl -s https://api.github.com/repos/grafana/loki/releases/latest | python3 -c "import sys, json; print(json.load(sys.stdin)['tag_name'].lstrip('v'))")
     
     # Download Loki
     cd /tmp
